@@ -517,11 +517,11 @@ tracked_companies:
     enabled: true
 
   - name: Secureframe
-    careers_url: https://jobs.lever.co/secureframe
-    api: https://api.lever.co/v0/postings/secureframe?mode=json  # 2026-10-14: verified JSON endpoint (scan sweep)
+    careers_url: https://jobs.ashbyhq.com/secureframe
+    api: https://api.ashbyhq.com/posting-api/job-board/secureframe  # 2026-11-30: verified JSON endpoint (200, 10 jobs)
     scan_method: websearch
-    scan_query: 'site:jobs.lever.co/secureframe "engineer" OR "backend" OR "software"'
-    notes: 'Remote. Compliance automation SaaS. Migrated from Greenhouse to Lever (2026-04 verified). 2026-07-31: Lever board is 15 sales/GTM roles, all US onsite — zero engineering reqs.'
+    scan_query: 'site:jobs.ashbyhq.com/secureframe "engineer" OR "backend" OR "software"'
+    notes: 'Remote. Compliance automation SaaS. Migrated from Greenhouse to Lever (2026-04 verified). 2026-07-31: Lever board is 15 sales/GTM roles, all US onsite — zero engineering reqs. 2026-11-30: MOVED Lever → Ashby (slug "secureframe"; Lever API 404). Ashby board: 10 jobs, 5 Engineering — all five New York, NY onsite per scan; keep tracking for a remote req.'
     enabled: true
 
   - name: WunderGraph
@@ -832,11 +832,10 @@ tracked_companies:
     enabled: true
 
   - name: Automattic
-    careers_url: https://job-boards.greenhouse.io/automatticcareers
-    api: https://boards-api.greenhouse.io/v1/boards/automatticcareers/jobs
+    careers_url: https://automattic.com/work-with-us/jobs/
     scan_method: websearch
     scan_query: 'site:automattic.com/work-with-us "engineer" OR "backend" JavaScript OR TypeScript'
-    notes: 'Greenhouse. "Work from anywhere... compensation based on skills, not location." 96 countries. JS/TS/PHP/React, large eng surface. 2026-07-31: GH API slug "automattic" 404. 2026-08-07: FOUND new slug "automatticcareers" (API verified); Senior Systems Engineer (Remote) added to pipeline; Experienced SWE req (#130 Applied) still live.'
+    notes: '"Work from anywhere... compensation based on skills, not location." 96 countries. JS/TS/PHP/React, large eng surface. 2026-07-31: GH API slug "automattic" 404. 2026-08-07: FOUND new slug "automatticcareers" (API verified); Senior Systems Engineer (Remote) added to pipeline; Experienced SWE req (#130 Applied) still live. 2026-11-30: LEFT Greenhouse — slugs "automatticcareers" and "automattic" both API 404, board page 500. Jobs now only on automattic.com/work-with-us/jobs/ (JS-rendered, no public API or feed found), so no provider claims this entry: scan.mjs skips it and it must be read in the browser (Playwright) each scan.'
     enabled: true
 
   - name: GitLab
