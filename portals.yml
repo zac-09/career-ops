@@ -1217,6 +1217,36 @@ tracked_companies:
     enabled: true
     notes: 'WordPress/React agency, fully distributed, hires globally. 2026-11-23: board found via careers page; job count not confirmed.'
 
+  # -- Direct employer boards for worldwide and EMEA engineering roles --
+  - name: Alpaca
+    careers_url: https://alpaca.markets/hiring
+    api: https://boards-api.greenhouse.io/v1/boards/alpaca/jobs
+    enabled: true
+    notes: 'Brokerage infrastructure. Watch for global and EMEA software and reliability roles. Many openings are region-specific.'
+
+  - name: Camunda
+    careers_url: https://camunda.com/careers/
+    api: https://api.ashbyhq.com/posting-api/job-board/camunda
+    enabled: true
+    notes: 'Remote workflow orchestration company with engineering operations and platform roles. Check country eligibility per posting.'
+
+  - name: Enveritas
+    careers_url: https://www.enveritas.org/get-involved/work-with-us/
+    api: https://boards-api.greenhouse.io/v1/boards/enveritas/jobs
+    enabled: true
+    notes: 'Agricultural sustainability nonprofit with a distributed team. Watch for globally remote backend and data infrastructure openings.'
+
+  - name: Semaphore
+    careers_url: https://semaphore.io/hiring
+    api: https://semaphore.bamboohr.com/careers/list
+    enabled: true
+    notes: 'Remote CI/CD company with product engineering and infrastructure roles.'
+
+  - name: Whippy
+    careers_url: https://jobs.ashbyhq.com/whippy
+    enabled: true
+    notes: 'Business communications software. The board has advertised worldwide engineering roles alongside region-specific openings.'
+
 # -- Location filter (added 2026-11-10) --
 # Isaac is in Kampala, Uganda (UTC+3) and needs globally remote or
 # Africa/EMEA-eligible roles. Order: always_allow wins, then block, then allow.
