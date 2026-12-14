@@ -1005,7 +1005,7 @@ tracked_companies:
 
   - name: Moniepoint
     careers_url: https://moniepoint.com/careers
-    api: https://boards.eu.greenhouse.io/v1/boards/moniepoint/jobs
+    api: https://boards-api.greenhouse.io/v1/boards/moniepoint/jobs
     scan_query: '"moniepoint" careers "engineer" OR "backend" remote'
     notes: 'Nigerian business-banking unicorn. 2026-08-27: canonical GH EU API FOUND (slug "moniepoint", 127 reqs) — SPA Playwright scrape no longer needed; site reqs at moniepoint.com/careers/roles/{id} = GH EU job ids. Eng geo pattern: per-country remote pools (Remote-Nigeria/Poland/Spain/India/Bangalore) — no worldwide or Uganda seats. Backend = "Senior Backend Engineer (Java)" — Java-primary confirmed, off-stack. 2026-08-19: EXCEPTION FOUND — "Senior Fullstack Engineer" (4001852101) is plain "Remote" while all siblings are country-pooled, and JD core is Node.js/TS/MERN — added to pipeline (#198 APPLY); still live 2026-08-27.'
     enabled: true
@@ -1027,13 +1027,13 @@ tracked_companies:
 
   - name: Sporty Group
     careers_url: https://job-boards.eu.greenhouse.io/sportygroup
-    api: https://boards.eu.greenhouse.io/v1/boards/sportygroup/jobs
+    api: https://boards-api.greenhouse.io/v1/boards/sportygroup/jobs
     notes: 'ADDED 2026-08-27 (surfaced via 08-26 RN-scan finding). Sports-betting/gaming super-app (SportyBet), millions of users, GH EU board ~44 reqs. Geo pattern: deliberate tag distinction Global-Remote vs Europe-Remote vs LATAM/city — Global-Remote reqs are real (Senior Backend Engineer added to pipeline 2026-08-27); company policy = core hours in own timezone. CAVEATS: backend stack Java 17/Spring-primary (some reqs carry explicit OOP-ramp clause waiving Java); "EMEA" labels unreliable (SRE req JD said "Must be based in Europe"); betting/gambling domain. Watch for Node-stack or Global-Remote platform reqs.'
     enabled: true
 
   - name: Sand Technologies
     careers_url: https://job-boards.eu.greenhouse.io/sandtechholdingslimited
-    api: https://boards.eu.greenhouse.io/v1/boards/sandtechholdingslimited/jobs
+    api: https://boards-api.greenhouse.io/v1/boards/sandtechholdingslimited/jobs
     notes: 'ADDED 2026-08-26 (found via RemoteFront resolution). AI/data-infra for governments/enterprise (healthcare, water, telecom, energy); teams across Africa/Europe/UK/US. GH EU board, 46 reqs incl. real eng. Geo pattern: most reqs country-tagged (SA/Romania/USA/Rwanda) BUT Africa-wide reqs exist (Platform Engineer "Rwanda | Africa" w/ continent-travel clause added to pipeline 2026-08-26). Stack: Python + Node/TS + K8s/GitOps. Watch every scan.'
     enabled: true
 
@@ -1338,6 +1338,18 @@ location_filter:
     - "Zurich"
     - "Sweden"
     - "Stockholm"
+    - "Romania"
+    - "Bucharest"
+    - "Italy"
+    - "Ukraine"
+    # Middle East — single-country "Remote, {country}" postings (2026-12-14: GitLab "Remote, Israel" slipped through on "Remote")
+    - "Israel"
+    - "Tel Aviv"
+    - "Turkey"
+    - "Türkiye"
+    # African single countries deliberately NOT blocked: block beats allow, and
+    # Africa-wide reqs are often tagged "Rwanda | Africa" (Sand) — blocking the
+    # country would drop them.
     # APAC
     - "APAC"
     - "India"
@@ -1348,4 +1360,6 @@ location_filter:
     - "Singapore"
     - "Japan"
     - "Tokyo"
+    - "Pakistan"
+    - "Philippines"
 
