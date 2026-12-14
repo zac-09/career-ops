@@ -330,3 +330,21 @@ This file accumulates your best interview stories over time. Each evaluation (Bl
 **R (Result):** The interview moves from "can he write Java?" to "here is his Java, and it does our job in miniature". (Pending: repo not yet built.)
 **Reflection:** When a team says stack experience isn't required, the cheapest way to win is to remove their doubt before they have to take the risk. One weekend repo covers Java, Postgres and the domain at once.
 **Best for questions about:** "Have you written Java?", "Postgres in production?", primary-language mismatch, ramp speed, interest in trading/market-data domains.
+
+### [Gap handling] Consumer chat messaging (storage, read state, ordering, delivery) answered straight
+**Source:** Report #282 — Raya — Senior Backend Engineer, Core Engagement
+**S (Situation):** A consumer-app req centres on messaging: conversation and message storage, read state, ordering and delivery. cv.md has no user-to-user chat system, but it does have message-driven backends: the MongoDB↔Firestore sync on Google Pub/Sub (MTailor), Apache Kafka and NATS Streaming (CodeBits), and Firebase push notifications for the LASPNET app.
+**T (Task):** Answer "design our chat service" or "have you built messaging?" without claiming a chat system he never built.
+**A (Action):** Say no to chat first. Then build the design from pieces he has run in production: ordering and idempotent, redelivery-safe consumers from the Pub/Sub sync; an event backbone from the Kafka/NATS microservices; device delivery through Firebase push. Name what is new to him (read-state storage, per-conversation fan-out at consumer scale) and how he would test it.
+**R (Result):** The answer shows the delivery-semantics thinking the role needs while staying inside what cv.md supports. (Untested in a real interview yet.)
+**Reflection:** Adjacent is not identical. Saying exactly where the overlap stops is what makes the overlap believable.
+**Best for questions about:** chat/messaging system design, message ordering and delivery guarantees, push notifications, "have you built X?" when X is adjacent.
+
+### [Gap handling] Search, Redis and Temporal answered straight
+**Source:** Report #283 — Raya — Senior Backend Engineer, Places
+**S (Situation):** Consumer backend reqs increasingly name a modern stack of PostgreSQL, OpenSearch, Redis and Temporal. cv.md names none of them; the production stores have been MongoDB and Firestore, and the event-driven work ran on Google Pub/Sub, Apache Kafka and NATS Streaming.
+**T (Task):** Answer "have you run OpenSearch, Redis or Temporal in production?" without bluffing and without ending the conversation.
+**A (Action):** Say no to each tool by name first. Then map the transferable part: the MongoDB↔Firestore two-way sync on Pub/Sub is a durable, retry-safe pipeline problem of the kind Temporal workflows solve; the Kafka/Docker/Kubernetes microservices at CodeBits covered asynchronous workers and service boundaries. Offer the ramp plan concretely (which tool first, what would be built to learn it) instead of a general promise.
+**R (Result):** The interviewer gets an honest inventory and a credible ramp path rather than a claim that fails at the first follow-up question.
+**Reflection:** A list of four missing tools reads worse than it is when answered one by one; group them by the problem they solve (search, caching, durable workflows) and answer at that level.
+**Best for questions about:** named-technology gaps, search experience, caching, workflow orchestration, ramp-up speed.
